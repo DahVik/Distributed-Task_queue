@@ -1,4 +1,5 @@
 #include "request_handler.h"
+#include "../Task/task.h"
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <unistd.h>
@@ -43,10 +44,26 @@ void Request_Handler::start_accepting(){
                 stop();
                 return;
             }
+            std::string payload = "";
+            std::string id = "";
+            bool done = false;
+            for(int i =0;i<sizeof(buffer);i++){
+                if(buffer[i] == '_'){
+                    done = true;
+                    continue;
+                }
+                if(done) id += buffer[i];
+                else payload += buffer[i];
+            }
+            int producerId = stoi(id);
+            std::cout<<"Message from client: "<<producerId<<" "<<" recieved."<<std::endl;
 
-            std::cout<<"Message from client: "<<buffer<<std::endl;
-
-            const char* msg = "Task received";
+            // int taskId = generateTaskId(); will create this function in Task Queue class 
+            int taskId = 1;
+            Task task = {taskId, producerId, TaskState::READY, payload};
+            // store this taskId and producerId mapping somewhere 
+            std::string res = std::to_string(taskId);
+            const char* msg = res.c_str();
             if(send(new_fd, msg, strlen(msg), 0) < 0){
                 std::cout<<"Message not sent"<<std::endl;
                 return;   

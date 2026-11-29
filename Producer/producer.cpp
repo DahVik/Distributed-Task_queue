@@ -7,7 +7,16 @@
 
 using namespace std;
 
-int main(){
+int main(int argc, char* argv[]){
+    if(argc != 3){
+        cout<<"Please provide both producerID and password"<<endl;
+        return 0;
+    }
+
+    int producerId = stoi(argv[1]);
+    char* password = argv[2];
+    // password checking function using b_crypt 
+
     int c_sockfd = socket(AF_INET, SOCK_STREAM, 0);
 
     sockaddr_in server_addr;
@@ -28,6 +37,8 @@ int main(){
             cout<<"Exiting"<<endl;
             return 1;
         }
+        input += '_';
+        input += to_string(producerId);
         // input += '/n';
         const char* msg = input.c_str();
 
