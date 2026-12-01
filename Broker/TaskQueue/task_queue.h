@@ -1,6 +1,7 @@
 #pragma once
 #include "../Task/task.h"
 #include <queue>
+#include <optional>
 
 class TaskQueue{
     private:
@@ -11,6 +12,6 @@ class TaskQueue{
         TaskQueue();
         ~TaskQueue();
         void addTask(Task task);
-        void dispatchTask();
+        std::optional<Task> dispatchTask();
 
 };

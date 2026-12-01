@@ -13,8 +13,10 @@ Request_Handler::~Request_Handler(){
     stop();
 }
 
-void Request_Handler::start_accepting(){
+void Request_Handler::start_accepting(TaskQueue& taskQueue){
     s_sockfd = socket(AF_INET, SOCK_STREAM, 0);
+    int opt = 1;
+    setsockopt(s_sockfd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
 
     sockaddr_in server_addr;
     server_addr.sin_family = AF_INET;
@@ -22,7 +24,7 @@ void Request_Handler::start_accepting(){
     server_addr.sin_addr.s_addr = INADDR_ANY;
 
     if(bind(s_sockfd, (struct sockaddr*) &server_addr, sizeof(server_addr)) < 0){
-        std::cout<<"Not able to bind"<<std::endl;
+        std::cout<<"Not able to bind with producer"<<std::endl;
         return;
     }
 
@@ -61,9 +63,10 @@ void Request_Handler::start_accepting(){
             // int taskId = generateTaskId(); will create this function in Task Queue class 
             int taskId = 1;
             Task task = {taskId, producerId, TaskState::READY, payload};
+            taskQueue.addTask(task);
             // store this taskId and producerId mapping somewhere 
-            std::string res = std::to_string(taskId);
-            const char* msg = res.c_str();
+            // std::string res = std::to_string(taskId);
+            const char* msg = "Task added";
             if(send(new_fd, msg, strlen(msg), 0) < 0){
                 std::cout<<"Message not sent"<<std::endl;
                 return;   

@@ -1,16 +1,19 @@
 #pragma once
 #include "../TaskQueue/task_queue.h"
+#include "../Task/task.h"
+#include <iostream>
+#include <cstring>
+#include <optional>
 
 class TaskPatcher{
     private:
         int s_sockfd;
         int port;
-        TaskQueue task_queue;
     
     public:
         TaskPatcher(int port);
         ~TaskPatcher();
         void connectWithConsumer();
-        void handleTasks();
+        void handleTasks(TaskQueue& taskQueue);
         void closeConnection();
 };

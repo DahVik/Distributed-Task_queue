@@ -18,6 +18,8 @@ int main(int argc, char* argv[]){
     // password checking function using b_crypt 
 
     int c_sockfd = socket(AF_INET, SOCK_STREAM, 0);
+    int opt = 1;
+    setsockopt(c_sockfd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
 
     sockaddr_in server_addr;
     server_addr.sin_family = AF_INET;

@@ -1,4 +1,5 @@
 #pragma once
+#include "../TaskQueue/task_queue.h"
 
 class Request_Handler{
     private:
@@ -7,7 +8,7 @@ class Request_Handler{
     public:
         Request_Handler(int port);
         ~Request_Handler();
-        void start_accepting();
+        void start_accepting(TaskQueue& taskQueue);
         void add_queue();
         void stop();
 };
