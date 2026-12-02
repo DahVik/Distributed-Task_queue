@@ -34,6 +34,7 @@ int main(int argc, char* argv[]){
     string input;
 
     while(true){
+        cout>>"Producer ";
         cin>>input;
         if(input == "exit"){
             cout<<"Exiting"<<endl;
